@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://gdqs1d6bbl0"]
+
+[ext_resource type="Script" path="res://characters/attack/sword.gd" id="1_f2vdm"]
+[ext_resource type="Texture2D" uid="uid://bxhn2wtg461oo" path="res://assets/v1.1 dungeon crawler 16X16 pixel pack/heroes/knight/weapon_sword_1.png" id="1_tuipf"]
+[ext_resource type="AudioStream" uid="uid://cdo4udopto1b8" path="res://audio/SoundEffect/sword_wind.wav" id="3_nlimk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jt3nc"]
+size = Vector2(5.65685, 16.9706)
+
+[node name="Sword" type="Area2D" groups=["Attack"]]
+top_level = true
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_f2vdm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 0.785398
+shape = SubResource("RectangleShape2D_jt3nc")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_tuipf")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 10.0
+one_shot = true
+autostart = true
+
+[node name="SwordWind" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_nlimk")
+volume_db = -40.0
+pitch_scale = 2.0
+autoplay = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="finished" from="SwordWind" to="." method="_on_sword_wind_finished"]

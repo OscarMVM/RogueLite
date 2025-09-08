@@ -1,0 +1,79 @@
+[gd_scene load_steps=12 format=3 uid="uid://b3d2i7fl4n4to"]
+
+[ext_resource type="Texture2D" uid="uid://ctvummcu3r8cw" path="res://assets/v1.1 dungeon crawler 16X16 pixel pack/props_itens/green_gem_spritesheet.png" id="1_5u07v"]
+[ext_resource type="Script" path="res://objects/experience_gem.gd" id="1_v84yd"]
+[ext_resource type="AudioStream" uid="uid://326bot8ontgl" path="res://audio/SoundEffect/collect.wav" id="2_qnvht"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vbyi0"]
+radius = 4.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7f8c8"]
+atlas = ExtResource("1_5u07v")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rjqmg"]
+atlas = ExtResource("1_5u07v")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vnkl3"]
+atlas = ExtResource("1_5u07v")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vrs0a"]
+atlas = ExtResource("1_5u07v")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jy2q1"]
+atlas = ExtResource("1_5u07v")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kbgdj"]
+atlas = ExtResource("1_5u07v")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_prkns"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7f8c8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rjqmg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vnkl3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vrs0a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jy2q1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kbgdj")
+}],
+"loop": true,
+"name": &"gem",
+"speed": 10.0
+}]
+
+[node name="ExperienceGem" type="Area2D" groups=["Loot"]]
+collision_layer = 8
+collision_mask = 8
+script = ExtResource("1_v84yd")
+experience = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_vbyi0")
+
+[node name="SoundCollected" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_qnvht")
+volume_db = -20.0
+pitch_scale = 1.1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_prkns")
+animation = &"gem"
+frame_progress = 0.703702
+
+[connection signal="finished" from="SoundCollected" to="." method="_on_sound_collected_finished"]

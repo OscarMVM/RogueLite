@@ -1,0 +1,159 @@
+[gd_scene load_steps=23 format=3 uid="uid://bnschiglwdyr1"]
+
+[ext_resource type="Script" path="res://enemies/enemy.gd" id="1_krvwg"]
+[ext_resource type="Texture2D" uid="uid://50mntqlxv6ji" path="res://assets/v1.1 dungeon crawler 16X16 pixel pack/enemies/goblin/goblin_idle_spritesheet.png" id="2_eh2s5"]
+[ext_resource type="Texture2D" uid="uid://dfjlji11f4r5l" path="res://assets/v1.1 dungeon crawler 16X16 pixel pack/enemies/goblin/goblin_run_spritesheet.png" id="3_wfpid"]
+[ext_resource type="PackedScene" uid="uid://dlaobca05jhq4" path="res://utilities/hurt_box.tscn" id="4_sy6o7"]
+[ext_resource type="PackedScene" uid="uid://b7fcem2xcejua" path="res://utilities/hit_box.tscn" id="5_xs3x2"]
+[ext_resource type="AudioStream" uid="uid://bva3d2mxb6jk8" path="res://audio/SoundEffect/goblin_hit.wav" id="6_ia3v5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_623pk"]
+atlas = ExtResource("2_eh2s5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_joomy"]
+atlas = ExtResource("2_eh2s5")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rybo6"]
+atlas = ExtResource("2_eh2s5")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j4iig"]
+atlas = ExtResource("2_eh2s5")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hjj6x"]
+atlas = ExtResource("2_eh2s5")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fg2yq"]
+atlas = ExtResource("2_eh2s5")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ptwem"]
+atlas = ExtResource("3_wfpid")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6w4sb"]
+atlas = ExtResource("3_wfpid")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6nabl"]
+atlas = ExtResource("3_wfpid")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tjkm2"]
+atlas = ExtResource("3_wfpid")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ny22s"]
+atlas = ExtResource("3_wfpid")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_veh8n"]
+atlas = ExtResource("3_wfpid")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dp42h"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_623pk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_joomy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rybo6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j4iig")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hjj6x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fg2yq")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ptwem")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6w4sb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6nabl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tjkm2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ny22s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_veh8n")
+}],
+"loop": true,
+"name": &"run",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ebotg"]
+radius = 3.0
+height = 8.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p62sc"]
+size = Vector2(11, 13)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0quwe"]
+size = Vector2(9, 11)
+
+[node name="enemy_goblin" type="CharacterBody2D"]
+collision_layer = 5
+collision_mask = 5
+script = ExtResource("1_krvwg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_dp42h")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_ebotg")
+
+[node name="HurtBox" parent="." instance=ExtResource("4_sy6o7")]
+visible = false
+collision_layer = 4
+collision_mask = 4
+HurtBoxType = 1
+
+[node name="CollisionShape2D" parent="HurtBox" index="0"]
+position = Vector2(0.5, -0.5)
+shape = SubResource("RectangleShape2D_p62sc")
+
+[node name="HitBox" parent="." instance=ExtResource("5_xs3x2")]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" parent="HitBox" index="0"]
+position = Vector2(0.5, -0.5)
+shape = SubResource("RectangleShape2D_0quwe")
+debug_color = Color(0, 0.6102, 0.636924, 0.42)
+
+[node name="DamageNumberPosition" type="Node2D" parent="."]
+position = Vector2(0, -8)
+
+[node name="SoundHit" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_ia3v5")
+volume_db = -15.0
+pitch_scale = 2.0
+
+[connection signal="hurt" from="HurtBox" to="." method="_on_hurt_box_hurt"]
+
+[editable path="HurtBox"]
+[editable path="HitBox"]
